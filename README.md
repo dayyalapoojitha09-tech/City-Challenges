@@ -102,6 +102,24 @@ cia-3 project/
 
 ## Setup & Run Instructions
 
+### Render deployment
+
+The root `render.yaml` defines one web service. Render builds the frontend and
+serves it from the Express API, so browser requests use the same origin.
+
+1. In Render, create a Blueprint from this repository's `main` branch.
+2. Enter the current MongoDB Atlas connection string for `MONGO_URI` when
+   prompted. Keep it in Render's environment settings, never in Git.
+3. Allow the Render service's outbound IPs in MongoDB Atlas Network Access.
+4. Open the service URL and check `/api/health`, registration, and login.
+
+For durable uploaded photos, configure `CLOUDINARY_CLOUD_NAME`,
+`CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in Render. Without Cloudinary,
+photos are written to the service's local filesystem and can disappear after a
+restart or redeploy. The free Render service can also sleep when idle, which
+pauses the in-process SLA check until it wakes up.
+
+
 ### Prerequisites
 - **Node.js** v18+ and **npm**
 - **MongoDB** (local MongoDB Community Server running on `mongodb://127.0.0.1:27017` or a MongoDB Atlas connection string)
